@@ -1,0 +1,23 @@
+#include <vector>
+#include <cstdlib>
+
+using namespace std;
+
+class Solution {
+public:
+    long long maxProduct(vector<int>& nums) {
+        long long max1 = 0, max2 = 0;
+        
+        for (int x : nums) {
+            long long ax = abs((long long)x);
+            if (ax >= max1) {
+                max2 = max1;
+                max1 = ax;
+            } else if (ax > max2) {
+                max2 = ax;
+            }
+        }
+        
+        return 100000LL * max1 * max2;
+    }
+};
